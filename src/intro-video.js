@@ -18,8 +18,21 @@ if (intro) {
     window.setTimeout(() => replacement.remove(), 700);
   };
 
-  video?.addEventListener('ended', finish, { once: true });
+  const showPlayFallback = () => {
+    video.controls = true;
+    const playButton = document.createElement('button');
+    playButton.className = 'intro-play';
+    playButton.type = 'button';
+    playButton.textContent = 'Play introduction';
+    playButton.addEventListener('click', () => {
+      video.play().then(() => playButton.remove()).catch(() => {});
+    }, { once: true });
+    replacement.append(playButton);
+  };
+
+  video.muted = true;
+  video.addEventListener('ended', finish, { once: true });
   replacement.querySelector('#skip-intro')?.addEventListener('click', finish, { once: true });
-  window.setTimeout(finish, 12000);
-  video?.play().catch(finish);
+  window.setTimeout(finish, 30000);
+  video.play().catch(showPlayFallback);
 }
