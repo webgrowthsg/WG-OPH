@@ -1,6 +1,5 @@
 const intro = document.querySelector('.intro');
 const videoSource = '/video/Girl_playing_the_piano_035fb52f.mp4';
-const introStorageKey = 'odelia-intro-video-v4';
 
 if (intro) {
   const replacement = document.createElement('div');
@@ -13,15 +12,9 @@ if (intro) {
   const video = replacement.querySelector('#intro-video');
   const playButton = replacement.querySelector('#play-intro');
   let finished = false;
-  const markSeen = () => {
-    try {
-      sessionStorage.setItem(introStorageKey, '1');
-    } catch {}
-  };
   const finish = () => {
     if (finished) return;
     finished = true;
-    markSeen();
     replacement.classList.add('is-leaving');
     window.setTimeout(() => replacement.remove(), 700);
   };
@@ -49,5 +42,4 @@ if (intro) {
   window.setTimeout(() => {
     if (video.paused) revealPlayButton();
   }, 1500);
-  window.setTimeout(finish, 30000);
 }
