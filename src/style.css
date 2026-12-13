@@ -24,7 +24,7 @@ body,header,.page-home .center,.intro,.intro-brand,.intro button{background:var(
 .page-services .three > .card > div > .btn { margin-top: auto; align-self: center; text-align: center; max-width: 100%; white-space: normal; }
 
 /* Official supplied logo: retain original artwork and aspect ratio. */
-.logo{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:normal;line-height:1}
+.logo{display:inline-flex;align-items:center;justify-content:center;gap:14px;flex-shrink:0;letter-spacing:normal;line-height:1}.brand-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(19px,2.2vw,28px);font-weight:600;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
 .logo .brand-logo{display:block;width:76px;height:auto;object-fit:contain}
 footer .logo .brand-logo{width:110px}
 .intro-brand .brand-logo{display:block;width:clamp(86px,15vw,140px);height:auto;margin-inline:auto}
