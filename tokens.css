@@ -1,0 +1,167 @@
+/*
+ * Central brand tokens for the piano teacher website.
+ * Every colour, font, size, spacing and radius used by page
+ * components resolves to a custom property defined here, so
+ * rebranding is a single-file change.
+ */
+
+:root {
+  /* ---- Colours -------------------------------------------------- */
+  --color-primary: #242321; /* charcoal ink */
+  --color-secondary: #b59a6a; /* muted gold */
+  --color-secondary-deep: #97794a; /* pressed gold, for hovers */
+  --color-secondary-soft: #e9dfc8; /* pale gold wash */
+  --color-background: #f7f4ed; /* ivory page ground */
+  --color-surface: #fffdf8; /* raised card / panel */
+  --color-surface-dark: #2c2a27; /* dark charcoal panel */
+  --color-text: #242321;
+  --color-text-muted: #6f6a61;
+  --color-text-on-dark: #f3efe6;
+  --color-text-on-dark-muted: #b5afa2;
+  --color-border: #e3ddd0;
+  --color-border-strong: #c9c1b0;
+
+  /* ---- Typography ----------------------------------------------- */
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  --text-hero: clamp(3rem, 6vw, 6rem);
+  --text-h1: clamp(2.5rem, 4vw, 4.5rem);
+  --text-h2: clamp(1.8rem, 3vw, 3rem);
+  --text-h3: clamp(1.3rem, 1.8vw, 1.6rem);
+  --text-body: 1rem;
+  --text-small: 0.8125rem;
+  --text-eyebrow: 0.75rem;
+
+  --leading-tight: 1.1;
+  --leading-heading: 1.2;
+  --leading-body: 1.5;
+  --leading-loose: 1.8;
+
+  /* ---- Spacing -------------------------------------------------- */
+  --space-section: clamp(4rem, 9vw, 7.5rem); /* vertical rhythm between sections */
+  --space-section-sm: clamp(2.5rem, 5vw, 4rem);
+  --space-block: clamp(1.25rem, 2.5vw, 2rem);
+  --space-gap: clamp(1rem, 2vw, 1.5rem);
+
+  /* ---- Layout --------------------------------------------------- */
+  --container-width: 72rem; /* max measure for page content */
+  --container-narrow: 42rem; /* max measure for prose */
+
+  /* ---- Radii & effects ------------------------------------------ */
+  --radius-image: 0.375rem;
+  --radius-panel: 0.75rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1.25rem 3rem -1.5rem rgba(36, 35, 33, 0.25);
+  --shadow-lift: 0 1.75rem 3.5rem -1.75rem rgba(36, 35, 33, 0.35);
+  --transition-base: 220ms ease;
+}
+
+/* ---- Reusable semantic styles ------------------------------------ */
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .container-prose {
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-secondary-deep);
+    font-weight: 700;
+  }
+
+  .eyebrow-dark {
+    color: var(--color-secondary);
+  }
+
+  .heading-xl {
+    font-family: var(--font-heading);
+    font-size: var(--text-h1);
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+  }
+
+  .heading-lg {
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);
+    line-height: var(--leading-heading);
+    color: var(--color-text);
+  }
+
+  .heading-md {
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+    line-height: var(--leading-heading);
+    color: var(--color-text);
+  }
+
+  .body-copy {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-loose);
+    color: var(--color-text-muted);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-surface);
+    background: var(--color-primary);
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius-pill);
+    transition: background var(--transition-base), transform var(--transition-base);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-secondary-deep);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    background: transparent;
+    border: 1px solid var(--color-border-strong);
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius-pill);
+    transition: border-color var(--transition-base), color var(--transition-base);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary-deep);
+  }
+
+  .divider-gold {
+    width: 3.5rem;
+    height: 2px;
+    background: var(--color-secondary);
+    border: none;
+    margin: 0;
+  }
+}

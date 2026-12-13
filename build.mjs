@@ -1,0 +1,2 @@
+import {cp,mkdir,rm,readFile,writeFile} from 'node:fs/promises';
+await rm('dist',{recursive:true,force:true});await mkdir('dist');await cp('public','dist',{recursive:true});await cp('src','dist/src',{recursive:true});const html=await readFile('index.html','utf8');await writeFile('dist/index.html',html);for(const route of ['about-odelia','studio-life-pedagogy','piano-lessons','house-rules','contact']){await mkdir('dist/'+route,{recursive:true});await writeFile('dist/'+route+'/index.html',html);}console.log('Static build complete');

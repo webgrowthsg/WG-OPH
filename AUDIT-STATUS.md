@@ -1,0 +1,8 @@
+# Final mockup candidate — verification record
+Static tests, production build and 30 HTTP checks passed in this revision. Browser test attempted and blocked by ERR_BLOCKED_BY_ADMINISTRATOR; see BROWSER-TEST.log. No visual or interactive acceptance is claimed.
+
+Changes since regression revision: side-by-side approved palette comparison, session palette persistence, image dimensions, masked photo and page entrance animations, form pending state, floral preview confirmation, configurable audio and approved social links, obsolete Bolt metadata removed.
+
+D01 independent form: preview and configurable endpoint; live delivery pending. D02/D12/D13: invalid sitemap removed; production sitemap, canonical and business schema remain pending implementation/domain. D03: HTTP routes pass; browser history unverified. D04/D24: single dependency-free architecture; build passes. D05/D08: authentic media pending. D06: availability labels, confirmation pending. D07/D14/D15/D17/D20: code changes present, browser verification pending. D09: configurable approved post links, not live feed. D10: vicinity map only. D11: testimonial route redirects; categorised testimonial publication workflow remains incomplete. D16: improved motion, exact staggered headline and all interaction tests remain incomplete. D18: inherited CSS overrides remain; not fully consolidated. D19: preview disclosure present; live privacy arrangements pending. D21: mission label present. D22: side-by-side comparison implemented, rendering unverified. D23: obsolete Bolt metadata removed.
+
+Do not treat this as unconditional acceptance. Outstanding engineering work is distinct from business inputs.

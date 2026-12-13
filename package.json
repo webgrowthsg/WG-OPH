@@ -1,0 +1,13 @@
+{
+  "name": "odelia-piano-house",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "prepare:production": "node scripts/prepare-production.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node --check src/main.js && node scripts/check.mjs"
+  }
+}
