@@ -1,5 +1,5 @@
 const intro = document.querySelector('.intro');
-const videoSource = '/video/Girl_playing_the_piano_d084ef64.mp4';
+const videoSource = '/video/Girl_playing_the_piano_035fb52f.mp4';
 const introStorageKey = 'odelia-intro-video-v2';
 
 if (intro) {
