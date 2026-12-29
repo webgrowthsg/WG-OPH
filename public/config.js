@@ -1,2 +1,13 @@
 // Public settings only. Never put private API keys here.
-globalThis.ODELIA_CONFIG = { enquiryEndpoint: '', recordingUrl: '', posts: [], siteUrl: '', studioAddress: '' };
+
+// swap for under construction
+//globalThis.ODELIA_CONFIG = { enquiryEndpoint: '', recordingUrl: '', posts: [], siteUrl: '', studioAddress: '' };
+
+globalThis.ODELIA_CONFIG = {
+  siteMode: 'under-construction',
+  enquiryEndpoint: '',
+  recordingUrl: '',
+  posts: [],
+  siteUrl: '',
+  studioAddress: '',
+};
