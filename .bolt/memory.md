@@ -6,7 +6,8 @@
 - Six pages, nav labels: Home, About, Studio Life, Piano Lessons, Pedagogy Approach, Testimonials.
 - Key features: MP4 intro video on Home; trial-enquiry contact page; map/location info; WhatsApp enquiry links; custom not-found page; shared stylesheet, images, SEO assets.
 - Live domain: odeliapianohouse.com — used for WhatsApp sharing and link previews.
-- Testimonials is now a standalone page with its own nav link and blank content area (user will supply testimonials later). Contact content (enquiry form, map, WhatsApp) lives on a separate Contact page reachable via the "Trial lesson" button, not via the Testimonials nav item.
+- Testimonials is a standalone page with its own nav link; content area blank pending user-supplied testimonials. Contact content (enquiry form, map, WhatsApp) lives on a separate Contact page reachable via the "Trial lesson" button.
+- Services page includes pathway, theory, aural, and fees sections; user curates which call-to-action buttons appear there.
 
 ## Brand personality & voice
 
@@ -22,17 +23,18 @@
 - Playback: autoplay attempt with sound at max volume; if blocked, muted with pulsing "Tap for sound" button, unmute on first tap/keypress. Close button; auto-hides when finished. Plays on every homepage load — no "seen" flag.
 - Home menu item and brand logo (header + footer) force a fresh reload when already on Home so the MP4 replays.
 - All six pages share a common head config; OG/WhatsApp preview image is an absolute URL of the Odelia logo on the live domain.
-- Phone number is never displayed; contact points use a brown WhatsApp button (opens WhatsApp link with prepared enquiry message), used in footer and contact details.
+- Phone number is never displayed; contact points use a brown WhatsApp button (opens WhatsApp link with prepared enquiry message). Footer WhatsApp button is site-wide and must remain untouched.
 
 ## Decisions, constraints & rationale
 
 - GitHub import flattened the repo — fixed by reassembling `scripts/`/`src/`/`public/`. Unused legacy React files exist; the vanilla-JS static site is canonical.
 - Build must resolve script/style/image/video paths via proper directory structure for the preview to work.
 - External map iframes are unreliable in the Bolt preview; use local map preview + "View nearby MRT on map" button opening Google Maps in a new tab. Avoid re-adding iframes.
-- Autoplay history: fixed `.mp4` MIME type; muted-then-unmute-on-tap accepted solution for autoplay policy; no session-storage "seen" flag.
+- Autoplay history: fixed `.mp4` MIME type; muted-then-unmute-on-tap accepted solution; no session-storage "seen" flag.
 - WhatsApp preview fix: absolute-URL logo in shared OG/meta config; WhatsApp caches previews — republish and/or `?v=2` query may be needed.
 - Page-specific styling implemented as scoped page-only CSS overrides rather than changing shared layout rules.
-- Testimonials/Contact separation: previously Testimonials nav item was hidden and Contact content was mislabeled as Testimonials (with a redirect). Now Testimonials has a visible nav item, its own blank static route; Contact is linked only from the "Trial lesson" button for now. Build and checks pass.
+- Testimonials/Contact separation: Testimonials has a visible nav item and its own blank static route; Contact is linked only from the "Trial lesson" button for now.
+- Services page CTAs (user-driven removals): removed five enquiry buttons (three pathway, theory, aural preparation) and the Fees-section WhatsApp button per user screenshot; footer WhatsApp buttons intentionally kept everywhere. Build and checks pass.
 - Bolt's small preview is unreliable for audio/video; verify in a real browser tab.
 
 ## Open questions & assumptions
