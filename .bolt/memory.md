@@ -15,6 +15,8 @@
 
 - Vanilla HTML/CSS/JS static site (not a framework app); classic multi-page structure with shared stylesheet and image assets.
 - Header and footer pair the logo icon with the wordmark; classic typography, responsive sizing, balanced spacing on desktop and mobile.
+- Muted gold is the established accent colour for section headings on the About page (e.g., "Behind the music"); user prefers section headings in this muted gold over other colours.
+- About page value/philosophy section: two columns must start at the same vertical top edge, with headings and paragraphs aligned; avoid vertical centering that offsets the right column.
 - Intro video UX: video card anchored below the brand logo in the header, left edge aligned with logo (incl. mobile), fixed position, very high z-index, sized to fit fully on screen.
 - Playback: autoplay attempt with sound at max volume; if blocked, plays muted with pulsing "Tap for sound" button and unmutes on first tap/keypress. Close button; auto-hides when finished. Plays on every homepage load — no "seen" flag.
 - Home menu item and brand logo (header + footer) force a fresh reload when already on Home so the MP4 replays.
@@ -29,6 +31,7 @@
 - Autoplay history: fixed `.mp4` MIME type; removed fade-out overlay and session-storage "seen" flag; muted-then-unmute-on-tap is the accepted solution for browser autoplay policy.
 - WhatsApp preview fix: absolute-URL logo in shared OG/meta config (one head change covers all pages). WhatsApp caches previews — republishing and/or `?v=2` query may be needed to bust cache.
 - User replaced displayed phone number with the brown WhatsApp button in footer and contact details (build verified passing). WhatsApp number is hard-coded in links only, never displayed as text.
+- About value/philosophy alignment implemented as scoped CSS overrides (About-only) rather than changing the shared centered-column layout; headings restored to muted-gold accent. Build and checks verified passing.
 - Bolt's small preview is unreliable for audio/video; verify in a real browser tab.
 
 ## Open questions & assumptions
@@ -39,3 +42,4 @@
 - Confirm the local map preview / "nearby MRT" location matches the studio's actual address.
 - Verify replay-on-Home-click and below-logo video placement/sound in a real browser tab.
 - Confirm WhatsApp link previews show the Odelia logo after republish on all six pages.
+- Verify the About page column alignment looks right on mobile (stacked layout).
