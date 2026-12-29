@@ -4,7 +4,7 @@
 //globalThis.ODELIA_CONFIG = { enquiryEndpoint: '', recordingUrl: '', posts: [], siteUrl: '', studioAddress: '' };
 
 globalThis.ODELIA_CONFIG = {
-  siteMode: 'under-construction',
+  siteMode: 'live',
   enquiryEndpoint: '',
   recordingUrl: '',
   posts: [],
