@@ -4,7 +4,7 @@ const publishedTestimonials=false;
 const config=globalThis.ODELIA_CONFIG||{};
 const enquiryEndpoint=globalThis.ODELIA_CONFIG?.enquiryEndpoint || '';
 
-const pages=[['home','Home'],['about','About Odelia'],['studio','Studio Life & Pedagogy Approach'],['services','Services'],['rules','House Rules'],['testimonials','Testimonials'],['contact','Contact / Trial Enquiry']];
+const pages=[['home','Home'],['about','About Odelia'],['studio','Studio Life'],['services','Services'],['rules','Pedagogy Approach'],['testimonials','Testimonials'],['contact','Testimonials']];
 const whatsappNumber='6580305299';const wa=`https://wa.me/${whatsappNumber}?text=`;const message='Hi Ms Odelia, I’d like to enquire about piano lessons.';
 const link=(t,k)=>`<a class="btn" href="${routes[k]}">${t} <span>→</span></a>`;const whatsapp=(t='Enquire on WhatsApp')=>`<a class="btn" href="${wa+encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">${t} →</a>`;
 const imageFiles={About_Odelia:'About_Odelia.jpeg'};const descriptions={home:'Young pianist at a grand piano',about:'Odelia Chin in her piano studio',lessons:'Child practising piano',journey:'Illustrative recital performance',fees:'Piano and studio interior',contact:'Grand piano in a sunlit room','little-notes':'Soft toy and music learning materials','growing-keys':'Student marking sheet music','young-artists':'Grand piano on a recital stage','teacher-child':'Illustrative teacher guiding a child','first-melodies':'Child playing piano',practice:'Sheet music on piano',performance:'Young performer taking a bow',studio:'Warm wooden piano studio','still-life':'Ceramic vase and branches'};
