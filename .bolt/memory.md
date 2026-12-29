@@ -15,7 +15,7 @@
 
 - Vanilla HTML/CSS/JS static site (not a framework app); classic multi-page structure with shared stylesheet and image assets.
 - Header and footer pair the logo icon with the wordmark; classic typography, responsive sizing, balanced spacing on desktop and mobile.
-- Muted gold is the established accent colour for section headings on the About page (e.g., "Behind the music"); user prefers section headings in this muted gold over other colours.
+- Muted gold is the established accent colour for section headings; applied per-page via scoped page-specific CSS overrides (so far: About page headings, and Studio Life page h2/h3 headings — "Studio life", "Annual Group Interactive Lesson and recital", "Frequently asked questions", "Studio recordings & updates"). User prefers section headings in muted gold over the shared soft-section colour.
 - About page value/philosophy section: two columns must start at the same vertical top edge, with headings and paragraphs aligned; avoid vertical centering that offsets the right column.
 - Intro video UX: video card anchored below the brand logo in the header, left edge aligned with logo (incl. mobile), fixed position, very high z-index, sized to fit fully on screen.
 - Playback: autoplay attempt with sound at max volume; if blocked, plays muted with pulsing "Tap for sound" button and unmutes on first tap/keypress. Close button; auto-hides when finished. Plays on every homepage load — no "seen" flag.
@@ -31,7 +31,7 @@
 - Autoplay history: fixed `.mp4` MIME type; removed fade-out overlay and session-storage "seen" flag; muted-then-unmute-on-tap is the accepted solution for browser autoplay policy.
 - WhatsApp preview fix: absolute-URL logo in shared OG/meta config (one head change covers all pages). WhatsApp caches previews — republishing and/or `?v=2` query may be needed to bust cache.
 - User replaced displayed phone number with the brown WhatsApp button in footer and contact details (build verified passing). WhatsApp number is hard-coded in links only, never displayed as text.
-- About value/philosophy alignment implemented as scoped CSS overrides (About-only) rather than changing the shared centered-column layout; headings restored to muted-gold accent. Build and checks verified passing.
+- Page-specific styling (About column alignment, muted-gold headings) implemented as scoped page-only CSS overrides rather than changing shared layout rules; headings restored to muted-gold accent. Build and checks verified passing.
 - Bolt's small preview is unreliable for audio/video; verify in a real browser tab.
 
 ## Open questions & assumptions
