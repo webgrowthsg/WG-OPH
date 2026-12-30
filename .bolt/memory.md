@@ -35,13 +35,14 @@
 - Page-specific styling implemented as scoped page-only CSS overrides rather than changing shared layout rules.
 - Testimonials/Contact separation: Testimonials has a visible nav item and its own blank static route; Contact is linked only from the "Trial lesson" button for now.
 - Services page CTAs (user-driven removals): removed five enquiry buttons (three pathway, theory, aural preparation) and the Fees-section WhatsApp button per user screenshot; footer WhatsApp buttons intentionally kept everywhere. Build and checks pass.
-- Bolt's small preview is unreliable for audio/video; verify in a real browser tab.
+- Enquiry form "Continue via WhatsApp" fix: the button had been trying to open WhatsApp within the page, which WhatsApp refuses to load. It now opens WhatsApp in a new tab with the greeting plus labelled form answers (e.g. "Enquirer", "Contact number"); blank fields are omitted. Required-field and phone-number validation run first. If pop-ups are blocked, WhatsApp opens in the same tab. Fix not yet verified end to end (no browser in the Bolt environment).
+- Bolt's small preview is unreliable for audio/video and for form/WhatsApp flows; verify in a real browser tab.
 
 ## Open questions & assumptions
 
 - Testimonials page is intentionally blank — awaiting user-supplied testimonial content and desired format (user will reference a similar existing page format when filling it).
 - Contact page kept as-is per user's screenshot; confirm later whether Contact should get its own nav entry.
-- Enquiry form backend/destination not yet verified.
+- Enquiry form backend/destination not yet verified; user must confirm the WhatsApp tab opens with the filled-in answers correctly.
 - Deployment target beyond Bolt preview not yet known.
 - Confirm the local map preview / "nearby MRT" location matches the studio's actual address.
 - Verify replay-on-Home-click and below-logo video placement/sound in a real browser tab.
