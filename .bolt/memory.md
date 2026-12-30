@@ -24,6 +24,7 @@
 - Home menu item and brand logo (header + footer) force a fresh reload when already on Home so the MP4 replays.
 - All six pages share a common head config; OG/WhatsApp preview image is an absolute URL of the Odelia logo on the live domain.
 - Phone number is never displayed; contact points use a brown WhatsApp button (opens WhatsApp link with prepared enquiry message). Footer WhatsApp button is site-wide and must remain untouched.
+- Enquiry form conventions: required fields marked with a red "*" next to the label; inline red error message under an invalid field; submit button disabled by default and enabled only once required fields are valid.
 
 ## Decisions, constraints & rationale
 
@@ -35,14 +36,15 @@
 - Page-specific styling implemented as scoped page-only CSS overrides rather than changing shared layout rules.
 - Testimonials/Contact separation: Testimonials has a visible nav item and its own blank static route; Contact is linked only from the "Trial lesson" button for now.
 - Services page CTAs (user-driven removals): removed five enquiry buttons (three pathway, theory, aural preparation) and the Fees-section WhatsApp button per user screenshot; footer WhatsApp buttons intentionally kept everywhere. Build and checks pass.
-- Enquiry form "Continue via WhatsApp" fix: the button had been trying to open WhatsApp within the page, which WhatsApp refuses to load. It now opens WhatsApp in a new tab with the greeting plus labelled form answers (e.g. "Enquirer", "Contact number"); blank fields are omitted. Required-field and phone-number validation run first. If pop-ups are blocked, WhatsApp opens in the same tab. Fix not yet verified end to end (no browser in the Bolt environment).
+- Enquiry form "Continue via WhatsApp" opens WhatsApp in a new tab with greeting plus labelled form answers (e.g. "Enquirer", "Contact number"); blank fields are omitted. If pop-ups are blocked, WhatsApp opens in the same tab.
+- Enquiry form validation (user-specified): Enquirer, Contact number, and Student's age are compulsory with "*"; the WhatsApp button is disabled until all three are filled; age is validated on blur (cursor refocused on the age box with error "Please enter a whole number between 4 and 70" if invalid); empty age doesn't trigger the blur error, it just keeps the button disabled; age input only accepts typed digits; contact number format is still checked on button press. Earlier bug: non-numeric age entries could look "empty" and slip past checks. Fix not yet verified end to end.
 - Bolt's small preview is unreliable for audio/video and for form/WhatsApp flows; verify in a real browser tab.
 
 ## Open questions & assumptions
 
 - Testimonials page is intentionally blank — awaiting user-supplied testimonial content and desired format (user will reference a similar existing page format when filling it).
 - Contact page kept as-is per user's screenshot; confirm later whether Contact should get its own nav entry.
-- Enquiry form backend/destination not yet verified; user must confirm the WhatsApp tab opens with the filled-in answers correctly.
+- Enquiry form backend/destination not yet verified; user must confirm the WhatsApp tab opens with the filled-in answers correctly and that the new validation/disabled-button behaviour works (blur age check, "*" markers, button enabling).
 - Deployment target beyond Bolt preview not yet known.
 - Confirm the local map preview / "nearby MRT" location matches the studio's actual address.
 - Verify replay-on-Home-click and below-logo video placement/sound in a real browser tab.
